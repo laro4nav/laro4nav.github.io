@@ -86,7 +86,7 @@
 
     // Coordinates follow Figure 2 at 1500 units wide.
     el('image', {
-      href: './static/images/fig2_architecture.png', width: 1500, height: 501,
+      href: './static/images/fig2_architecture.png?v=fig2-blocks', width: 1500, height: 501,
       preserveAspectRatio: 'none'
     }, svg);
     var green = '#00855f';
@@ -151,8 +151,8 @@
     var frozen = highlight(495, 67, 197, 95, green);
     var frames = highlight(731, 67, 317, 95, green);
     var lookAhead = highlight(489, 196, 341, 137, purple, 12);
-    var inverse = highlight(855, 218, 174, 92, purple);
-    var diffusion = highlight(572, 361, 224, 97, blue);
+    var inverse = highlight(855, 205, 174, 118, purple);
+    var diffusion = highlight(572, 361, 232, 103, blue);
     var proposals = highlight(819, 370, 101, 79, blue);
     var fusion = highlight(960, 383, 48, 48, purple, 24);
     var rollout = highlight(1115, 67, 342, 137, red, 12);
@@ -165,8 +165,8 @@
       'fill-opacity': 0.1, stroke: green, 'stroke-width': 2.5
     }, svg);
     var denoising = el('circle', {
-      cx: 733, cy: 409, r: 18, fill: 'none', stroke: blue,
-      'stroke-width': 3, 'stroke-dasharray': '23 34', 'stroke-linecap': 'round'
+      cx: 688, cy: 443, r: 14, fill: 'none', stroke: blue,
+      'stroke-width': 2.5, 'stroke-dasharray': '18 26', 'stroke-linecap': 'round'
     }, svg);
     var planTrace = el('path', {
       d: 'M1139 428 C1166 427 1202 410 1245 411', fill: 'none',
@@ -208,7 +208,7 @@
       encoderToContext: 'M239 285 H260',
       contextToDistance: 'M375 333 V361',
       contextToPolicy: 'M420 271 H448 V362 Q448 372 458 372 H572',
-      policyToProposals: 'M796 409 H819',
+      policyToProposals: 'M804 410 H819',
       backboneToFrames: 'M422 179 H449 V56 H887 V67',
       foresight: 'M683 333 V361',
       sharedWeights: 'M805 196 V179 H859 M1004 179 H1115'
@@ -294,7 +294,7 @@
     flow(3, .16, .25, purple, 'M830 264 H855');
     focus(3, .19, .42, [diffusion, proposals]);
     flow(3, .24, .31, blue, links.policyToProposals);
-    flow(3, .24, .43, purple, 'M942 310 V335 Q942 347 954 347 H971 Q984 347 984 360 V383');
+    flow(3, .24, .43, purple, 'M942 323 V335 Q942 347 954 347 H971 Q984 347 984 360 V383');
     flow(3, .29, .43, blue, 'M920 410 H960');
     focus(3, .35, .55, [fusion]);
     flow(3, .43, .62, purple, 'M1008 410 H1070 Q1082 410 1082 398 V138 Q1082 126 1094 126 H1115');
@@ -334,7 +334,7 @@
       windowFrame.setAttribute('x', 740 + 18.6 * windowStep);
       windowFrame.setAttribute('opacity', phase === 1 && progress > .28 ? 1 : 0);
       denoising.setAttribute('opacity', diffusion.frame.getAttribute('opacity'));
-      denoising.setAttribute('stroke-dashoffset', -progress * 452);
+      denoising.setAttribute('stroke-dashoffset', -progress * 352);
       var selected = phase === 3 ? smoothstep(.84, .96, progress) : 0;
       planTrace.setAttribute('stroke-dashoffset', 1 - selected);
       endpoint.setAttribute('opacity', selected * (1 - smoothstep(.96, 1, progress)));
