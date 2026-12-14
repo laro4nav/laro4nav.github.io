@@ -86,7 +86,7 @@
 
     // Coordinates follow Figure 2 at 1500 units wide.
     el('image', {
-      href: './static/images/fig2_architecture.png?v=fig2-blocks', width: 1500, height: 501,
+      href: './static/images/fig2_architecture.png?v=fig2-2b1b9140', width: 1500, height: 501,
       preserveAspectRatio: 'none'
     }, svg);
     var green = '#00855f';
@@ -194,7 +194,7 @@
         el('rect', { x: 250, y: 211, width: 166, height: 20 }, layer); // encoder copy
         el('rect', { x: 694, y: 89, width: 34, height: 24 }, layer);
       }
-      el('rect', { x: 580, y: 25, width: 380, height: 26, opacity: phase === 0 ? .45 : 1 }, layer);
+      el('rect', { x: 521, y: 25, width: 496, height: 26, opacity: phase === 0 ? .45 : 1 }, layer);
       if (phase !== 1) el('rect', { x: 479, y: 388, width: 94, height: 75 }, layer); // noise
       if (phase >= 2) {
         el('rect', { x: 1105, y: 25, width: 365, height: 26 }, layer);
