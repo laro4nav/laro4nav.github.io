@@ -272,7 +272,7 @@
               </tr>
             </tbody>
           </table>
-          <table class="table result-table experiment-table ablation-table" aria-label="Stage II inference ablations with 16 candidates">
+          <table class="table result-table experiment-table ablation-table" aria-label="Stage II inference and parameter-sharing ablations with 16 candidates">
             <colgroup>
               <col>
               <col span="2" class="variant-column">
@@ -294,22 +294,27 @@
               </tr>
               <tr>
                 <td><span class="curve-key la-fusion" aria-hidden="true">◆</span>LA fusion</td>
-                <td>✓</td><td>×</td><td>1.179</td><td><u>0.339</u></td>
+                <td>✓</td><td>×</td><td>1.179</td><td>0.339</td>
               </tr>
               <tr>
                 <td><span class="curve-key ro-selection" aria-hidden="true">●</span>RO selection</td>
-                <td>×</td><td>✓</td><td><u>1.175</u></td><td>0.343</td>
+                <td>×</td><td>✓</td><td>1.175</td><td>0.343</td>
               </tr>
               <tr class="cat-wam is-ours">
                 <td><span class="curve-key la-ro" aria-hidden="true">▲</span><strong>LARO</strong></td>
                 <td>✓</td><td>✓</td><td><strong>1.125</strong></td><td><strong>0.328</strong></td>
               </tr>
+              <tr>
+                <td>Independent LA&nbsp;+&nbsp;RO</td>
+                <td>✓</td><td>✓</td><td><u>1.139</u></td><td><u>0.330</u></td>
+              </tr>
             </tbody>
           </table>
         </div>
         <p class="table-note">
-          Normalized macro errors on four datasets. Stage&nbsp;II weights are fixed at inference.
-          ✓&nbsp;enabled, ×&nbsp;disabled, —&nbsp;not&nbsp;applicable.
+          Normalized macro ATE and RPE across four datasets. ✓&nbsp;enabled, ×&nbsp;disabled, —&nbsp;not&nbsp;applicable.<br>
+          The four marked rows use the same Stage&nbsp;II weights and correspond to the curves below.<br>
+          Independent LA + RO uses separate world model decoders, inverse dynamics heads, and projection heads.
         </p>
 
         <div class="candidate-budget" id="tab-efficiency">
